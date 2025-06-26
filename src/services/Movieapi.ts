@@ -41,3 +41,10 @@ export async function getMovieDetails(movieId: number) {
   return fetchFromTMDB(`/movie/${movieId}`, { append_to_response: 'credits' });
 }
 
+export async function getActorDetails(actorId: number) {
+  return fetchFromTMDB(`/person/${actorId}`, { language: '' });
+}
+
+export async function getActorCredits(actorId: number) {
+  return fetchFromTMDB(`/person/${actorId}/combined_credits`);
+}

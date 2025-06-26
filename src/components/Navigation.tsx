@@ -19,6 +19,11 @@ export default function Navigation() {
             <li className="nav-item">
               <NavLink to="/" className="nav-link" end>Hem</NavLink>
             </li>
+            <li className="nav-item">
+              <NavLink to="/actors" className="nav-link">
+                Actors
+              </NavLink>
+            </li>
           </ul>
         </div>
       </div>

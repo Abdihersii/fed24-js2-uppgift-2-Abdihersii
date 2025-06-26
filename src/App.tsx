@@ -4,6 +4,7 @@ import Footer from './components/Footer.tsx';
 import Homepage from './pages/Homepage';
 import Moviepage from './pages/Moviepage.tsx';
 import NotFound from './pages/NotFound.tsx';
+import ActorsPage from './pages/Actorspage.tsx';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Homepage />} />
           <Route path="/movie/:id" element={<Moviepage />} />
+          <Route path="/actors" element={<ActorsPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
