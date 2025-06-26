@@ -1,11 +1,14 @@
+import { useContext } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useGenres } from '../hooks/UseGenre'; 
+import { ThemeContext } from '../theme/ThemeContext';
 
 export default function Navigation() {
   const { data, isLoading, isError } = useGenres();
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav className={`navbar navbar-expand-lg navbar-${theme === 'dark' ? 'dark' : 'light'} bg-${theme === 'dark' ? 'dark' : 'light'}`}>
       <div className="container d-flex justify-content-between align-items-center">
         <Link className="navbar-brand" to="/">Cinefy</Link>
 
@@ -14,17 +17,20 @@ export default function Navigation() {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
         <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav">
+          <ul className="navbar-nav me-auto">
             <li className="nav-item">
               <NavLink to="/" className="nav-link" end>Hem</NavLink>
             </li>
             <li className="nav-item">
-              <NavLink to="/actors" className="nav-link">Skådespelare</NavLink>
+              <NavLink to="/actors" className="nav-link">Actor</NavLink>
             </li>
 
             <li className="nav-item dropdown">
@@ -36,7 +42,7 @@ export default function Navigation() {
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
               >
-                Genrer
+                Genre
               </a>
               <ul className="dropdown-menu" aria-labelledby="genresDropdown">
                 {isLoading && (
@@ -55,6 +61,16 @@ export default function Navigation() {
               </ul>
             </li>
           </ul>
+
+          {/* Tema-växlare med emojis */}
+          <button
+            type="button"
+            className={`btn btn-sm ${theme === 'dark' ? 'btn-outline-light' : 'btn-outline-dark'}`}
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? '🌞' : '🌙'}
+          </button>
         </div>
       </div>
     </nav>

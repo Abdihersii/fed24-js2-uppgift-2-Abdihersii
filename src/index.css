@@ -1,141 +1,460 @@
 /* ============================= */
-/* Horisontell scroll – Allmän  */
+/* Base Styles & Variables       */
+/* ============================= */
+:root {
+  --color-bg: #121212;
+  --color-navbar-bg: #1f1f1f;
+  --color-primary: #e50914;
+  --color-primary-hover: #ff1a25;
+  --color-text-light: #e5e5e5;
+  --color-text-muted: #888;
+  --card-radius: 16px;
+  --transition-time: 0.3s;
+  --shadow-intensity: 0.6;
+}
+
+.light-theme {
+  --color-bg: #b7b7b7;
+  --color-navbar-bg: #c2baba;
+  --color-primary: #e50914;
+  --color-text-light: #1c1c1c;
+  --color-text-muted: #666;
+  --shadow-intensity: 0.4;
+}
+
+/* ============================= */
+/* Global Styles                 */
+/* ============================= */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+  transition: all var(--transition-time) ease;
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+}
+
+/* ============================= */
+/* Navigation Bar                */
+/* ============================= */
+nav.navbar {
+  background-color: var(--color-navbar-bg);
+  padding: 0.75rem 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, calc(var(--shadow-intensity) + 0.1));
+  position: relative;
+  z-index: 1000;
+}
+
+nav.navbar .navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+
+nav.navbar .navbar-brand::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width var(--transition-time) ease;
+}
+
+nav.navbar .navbar-brand:hover::after {
+  width: 100%;
+}
+
+nav.navbar .nav-link {
+  position: relative;
+  margin: 0 0.5rem;
+  padding: 0.5rem 0;
+}
+
+nav.navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width var(--transition-time) ease;
+}
+
+nav.navbar .nav-link:hover::after,
+nav.navbar .nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================= */
+/* Horizontal Scroll - MovieRow  */
 /* ============================= */
 .movie-row {
   display: flex;
   overflow-x: auto;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  scroll-snap-type: x mandatory;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  scroll-snap-type: x proximity;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--bs-primary) transparent;
+  scrollbar-width: none;
 }
 
 .movie-row::-webkit-scrollbar {
-  height: 6px;
+  height: 8px;
+}
+
+.movie-row::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .movie-row::-webkit-scrollbar-thumb {
-  background-color: var(--bs-primary);
-  border-radius: 4px;
+  background-color: var(--color-primary);
+  border-radius: 10px;
+  background-clip: padding-box;
 }
 
 /* ============================= */
-/* Filmer – MovieCard design    */
+/* MovieCard - Enhanced          */
 /* ============================= */
 .card.movie-card {
   flex: 0 0 auto;
-  width: 140px;
-  background-color: var(--bs-dark);
+  width: 160px;
+  background-color: var(--color-navbar-bg);
   border: none;
-  border-radius: 12px;
-  color: var(--bs-light);
+  border-radius: var(--card-radius);
+  color: var(--color-text-light);
   overflow: hidden;
-  cursor: pointer;
   scroll-snap-align: start;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: all var(--transition-time) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, calc(var(--shadow-intensity) + 0.1));
+  position: relative;
+}
+
+.card.movie-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 30%);
+  opacity: 0;
+  transition: opacity var(--transition-time) ease;
+  z-index: 1;
 }
 
 .card.movie-card img {
   width: 100%;
-  height: 200px;
+  height: 240px;
   object-fit: cover;
+  transition: transform var(--transition-time) ease;
 }
 
-.card.movie-card:hover {
-  transform: scale(1.04);
-  box-shadow: 0 10px 20px rgba(229, 9, 20, 0.6);
+.card.movie-card .card-body {
+  padding: 0.8rem;
+  position: relative;
+  z-index: 2;
 }
 
 .card.movie-card .card-title {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  padding: 0.5rem;
+  margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color var(--transition-time) ease;
+}
+
+.card.movie-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(229, 9, 20, 0.3);
+}
+
+.card.movie-card:hover::before {
+  opacity: 1;
+}
+
+.card.movie-card:hover img {
+  transform: scale(1.05);
+}
+
+.card.movie-card:hover .card-title {
+  color: var(--color-primary);
 }
 
 /* ============================= */
-/* Skådespelare – ActorCard      */
+/* ActorCard - Enhanced          */
 /* ============================= */
 .actor-card {
   flex: 0 0 auto;
-  width: 150px;
-  background-color: #111;
-  border-radius: 12px;
+  width: 170px;
+  background-color: var(--color-navbar-bg);
+  border-radius: var(--card-radius);
   overflow: hidden;
   scroll-snap-align: start;
   position: relative;
-  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, var(--shadow-intensity));
+  transition: all var(--transition-time) cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
-  color: var(--bs-light);
 }
 
-.actor-card:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 20px rgba(229, 9, 20, 0.9);
+.actor-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 40%);
+  z-index: 1;
 }
 
 .actor-card img {
   width: 100%;
-  height: 200px;
+  height: 240px;
   object-fit: cover;
+  display: block;
+  transition: transform var(--transition-time) ease;
 }
 
 .actor-card .card-img-overlay {
   position: absolute;
   bottom: 0;
   width: 100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-  padding: 0.5rem;
+  padding: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .actor-card .card-title {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  margin: 0;
+  margin: 0.2rem 0 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: color var(--transition-time) ease;
 }
 
 .actor-card .popularity {
-  font-size: 0.75rem;
-  color: #ccc;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
+.actor-card .popularity::before {
+  content: '★';
+  color: var(--color-primary);
+  margin-right: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.actor-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(229, 9, 20, 0.3);
+}
+
+.actor-card:hover img {
+  transform: scale(1.05);
+}
+
+.actor-card:hover .card-title {
+  color: var(--color-primary);
+}
+.hero-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 70vh;
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: inset 0 -120px 80px -60px rgba(0, 0, 0, 0.6);
+}
+
+.hero-section .hero-content {
+  max-width: 800px;
+  animation: fadeIn 1s ease-out;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
 /* ============================= */
-/* Biografi-textstil             */
+/* Biography Section             */
 /* ============================= */
 .actor-biography {
-  line-height: 1.6;
+  line-height: 1.8;
   max-width: 800px;
-  margin: auto;
-  font-size: 1rem;
-  color: var(--bs-light);
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--color-text-light);
   white-space: pre-line;
+  text-align: justify;
+}
+
+.actor-biography::first-letter {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  float: left;
+  line-height: 1;
+  margin-right: 0.5rem;
+  margin-top: 0.2rem;
 }
 
 /* ============================= */
-/* Responsivitet                 */
+/* Pagination - Enhanced         */
+/* ============================= */
+.pagination {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 2rem 0;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pagination .page-item {
+  display: inline-block;
+}
+
+.pagination .page-link {
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-text-light);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pagination .page-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  z-index: -1;
+  transform: scale(0);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.pagination .page-link:hover::before {
+  transform: scale(1);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 8px rgba(229, 9, 20, 0.3);
+}
+
+.pagination .page-item.disabled .page-link {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ============================= */
+/* Responsive Improvements       */
 /* ============================= */
 @media (min-width: 768px) {
   .card.movie-card {
-    width: 160px;
+    width: 180px;
   }
+  
   .card.movie-card img {
-    height: 220px;
+    height: 260px;
   }
 
   .actor-card {
-    width: 180px;
+    width: 190px;
   }
+  
   .actor-card img {
-    height: 220px;
+    height: 260px;
+  }
+  
+  .movie-row {
+    gap: 2rem;
   }
 }
+
+@media (min-width: 992px) {
+  .card.movie-card {
+    width: 200px;
+  }
+  
+  .card.movie-card img {
+    height: 280px;
+  }
+
+  .actor-card {
+    width: 210px;
+  }
+  
+  .actor-card img {
+    height: 280px;
+  }
+  
+  nav.navbar {
+    padding: 1rem 3rem;
+  }
+}
+
+/* ============================= */
+/* Animation Enhancements        */
+/* ============================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.movie-row > *,
+.actor-card {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Delay animations for a cascading effect */
+.movie-row > *:nth-child(1) { animation-delay: 0.1s; }
+.movie-row > *:nth-child(2) { animation-delay: 0.2s; }
+.movie-row > *:nth-child(3) { animation-delay: 0.3s; }
+/* ... and so on ... */

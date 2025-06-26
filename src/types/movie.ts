@@ -1,4 +1,4 @@
-
+import type { Actor } from "./actor";
 
 export interface Movie {
     runtime: string;
@@ -10,8 +10,11 @@ export interface Movie {
     release_date: string;
     vote_average: number;
     genres: { id: number; name: string }[];
+    credits?: Credits; 
   }
-  
+  export type Credits = {
+    cast: Actor[];
+}
     
   export interface MovieApiResponse {
     page: number;

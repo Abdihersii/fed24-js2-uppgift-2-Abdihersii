@@ -20,7 +20,7 @@ export default function GenrePage() {
   const genreIdNum = Number(genreId);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Hämta genres
+  // Fetch genres
   const {
     data: genresData,
     isPending: loadingGenres,
@@ -30,7 +30,7 @@ export default function GenrePage() {
     queryFn: getGenres,
   });
 
-  // Hämta filmer inom vald genre
+  // Fetch movies by selected genre
   const {
     data: moviesData,
     isPending: loadingMovies,
@@ -39,18 +39,18 @@ export default function GenrePage() {
     queryKey: ['moviesByGenre', genreIdNum, currentPage],
     queryFn: () => getMoviesByGenre(genreIdNum, currentPage),
     enabled: !isNaN(genreIdNum),
-    staleTime: 1000 * 60, // 1 minut caching
+    staleTime: 1000 * 60, // 1 minute cache
   });
 
-  // Nollställ sidnummer om genre ändras
+  // Reset pagination when genre changes
   useEffect(() => {
     setCurrentPage(1);
   }, [genreIdNum]);
 
-  if (loadingGenres) return <p className="text-center my-5">Laddar genrer...</p>;
-  if (errorGenres) return <p className="text-danger text-center my-5">Kunde inte ladda genrer.</p>;
-  if (loadingMovies) return <p className="text-center my-5">Laddar filmer...</p>;
-  if (errorMovies) return <p className="text-danger text-center my-5">Kunde inte ladda filmer.</p>;
+  if (loadingGenres) return <p className="text-center my-5">Loading genres...</p>;
+  if (errorGenres) return <p className="text-danger text-center my-5">Failed to load genres.</p>;
+  if (loadingMovies) return <p className="text-center my-5">Loading movies...</p>;
+  if (errorMovies) return <p className="text-danger text-center my-5">Failed to load movies.</p>;
 
   const genreName = genresData?.genres.find((g) => g.id === genreIdNum)?.name ?? 'Genre';
   const movies = moviesData?.results ?? [];
@@ -58,10 +58,10 @@ export default function GenrePage() {
 
   return (
     <main className="container py-4">
-      <h1 className="mb-4">Filmer i genren: {genreName}</h1>
+      <h1 className="mb-4">Movies in genre: {genreName}</h1>
 
       {movies.length === 0 ? (
-        <p>Inga filmer hittades i denna genre.</p>
+        <p>No movies found in this genre.</p>
       ) : (
         <>
           <div className="row">
@@ -80,7 +80,7 @@ export default function GenrePage() {
                       className="d-flex justify-content-center align-items-center bg-secondary text-white"
                       style={{ height: '320px' }}
                     >
-                      Ingen bild
+                      No image
                     </div>
                   )}
                   <div className="card-body">

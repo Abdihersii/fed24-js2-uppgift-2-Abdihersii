@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import ActorCard from '../components/ActorsCard';
+import Pagination from '../components/Pagination';
 
 type Actor = {
   id: number;
@@ -15,27 +17,33 @@ type Response = {
 
 async function fetchActors(page: number): Promise<Response> {
   const res = await fetch(
-    `https://api.themoviedb.org/3/person/popular?api_key=${import.meta.env.VITE_TMDB_API_KEY}&language=sv-SE&page=${page}`
+    `https://api.themoviedb.org/3/person/popular?api_key=${import.meta.env.VITE_TMDB_API_KEY}&language=en-US&page=${page}`
   );
   if (!res.ok) {
-    throw new Error('Kunde inte hämta skådespelare');
+    throw new Error('Failed to fetch actors');
   }
   return res.json();
 }
 
 export default function ActorsPage() {
-  const { data, isPending, isError } = useQuery<Response, Error>({
-    queryKey: ['actors', 1],
-    queryFn: () => fetchActors(1),
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const {
+    data,
+    isPending,
+    isError,
+  } = useQuery<Response, Error>({
+    queryKey: ['actors', currentPage],
+    queryFn: () => fetchActors(currentPage),
     placeholderData: keepPreviousData,
   });
 
-  if (isPending) return null;
-  if (isError || !data) return <p className="text-danger text-center">Något gick fel</p>;
+  if (isPending) return <p className="text-center text-light">Loading actors...</p>;
+  if (isError || !data) return <p className="text-danger text-center">Something went wrong.</p>;
 
   return (
-    <main className="container py-4">
-      <h1 className="display-4 mb-4">Populära skådespelare</h1>
+    <main className="container py-5 text-light">
+      <h1 className="display-4 mb-4">Popular Actors</h1>
       <div className="row">
         {data.results.map((actor) => (
           <div key={actor.id} className="col-6 col-sm-4 col-md-3 mb-4">
@@ -43,6 +51,12 @@ export default function ActorsPage() {
           </div>
         ))}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data.total_pages}
+        onPageChange={setCurrentPage}
+      />
     </main>
   );
 }

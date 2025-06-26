@@ -10,7 +10,7 @@ type Props = {
         <ul className="pagination">
           <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
             <button className="page-link" onClick={() => onPageChange(currentPage - 1)}>
-              &laquo; Föregående
+              &laquo; 
             </button>
           </li>
   
@@ -22,7 +22,7 @@ type Props = {
   
           <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
             <button className="page-link" onClick={() => onPageChange(currentPage + 1)}>
-              Nästa &raquo;
+               &raquo;
             </button>
           </li>
         </ul>

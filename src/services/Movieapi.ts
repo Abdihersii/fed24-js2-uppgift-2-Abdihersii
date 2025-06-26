@@ -1,7 +1,6 @@
 import type { GenresResponse } from "../types/genre";
 import type { MovieApiResponse } from "../types/movie";
 
-
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
 
@@ -11,7 +10,7 @@ async function fetchFromTMDB(endpoint: string, params: Params = {}) {
   const url = new URL(`${BASE_URL}${endpoint}`);
   const defaultParams = {
     api_key: API_KEY,
-    language: 'sv-SE',
+    language: 'en-US',
     include_adult: false,
   };
   const combinedParams = { ...defaultParams, ...params };
@@ -32,8 +31,8 @@ export async function getNowPlaying(page = 1) {
 }
 
 export async function getPopular(page = 1): Promise<MovieApiResponse> {
-    return fetchFromTMDB('/movie/popular', { page });
-  }
+  return fetchFromTMDB('/movie/popular', { page });
+}
 
 export async function getTopRated(page = 1) {
   return fetchFromTMDB('/movie/top_rated', { page });
@@ -44,7 +43,7 @@ export async function getMovieDetails(movieId: number) {
 }
 
 export async function getActorDetails(actorId: number) {
-  return fetchFromTMDB(`/person/${actorId}`, { language: '' });
+  return fetchFromTMDB(`/person/${actorId}`);
 }
 
 export async function getActorCredits(actorId: number) {
@@ -56,7 +55,7 @@ export async function getGenres(): Promise<GenresResponse> {
 }
 
 export async function getMoviesByGenre(genreId: number, page = 1) {
-return fetchFromTMDB('/discover/movie', { with_genres: genreId, page });
+  return fetchFromTMDB('/discover/movie', { with_genres: genreId, page });
 }
 
 export async function getMoviesByActor(actorId: number, page = 1) {
