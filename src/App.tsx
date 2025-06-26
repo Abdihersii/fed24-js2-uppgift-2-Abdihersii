@@ -6,6 +6,7 @@ import Moviepage from './pages/Moviepage.tsx';
 import NotFound from './pages/NotFound.tsx';
 import ActorsPage from './pages/Actorspage.tsx';
 import Actor from './pages/Actordetailspage.tsx';
+import GenrePage from './pages/Genrepage.tsx';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="/movie/:id" element={<Moviepage />} />
           <Route path="/actors" element={<ActorsPage />} />
           <Route path="/actor/:id" element={<Actor />} />
+          <Route path="/genre/:genreId" element={<GenrePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

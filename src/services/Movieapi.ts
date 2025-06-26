@@ -1,4 +1,6 @@
+import type { GenresResponse } from "../types/genre";
 import type { MovieApiResponse } from "../types/movie";
+
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = 'https://api.themoviedb.org/3';
@@ -47,4 +49,16 @@ export async function getActorDetails(actorId: number) {
 
 export async function getActorCredits(actorId: number) {
   return fetchFromTMDB(`/person/${actorId}/combined_credits`);
+}
+
+export async function getGenres(): Promise<GenresResponse> {
+  return fetchFromTMDB('/genre/movie/list');
+}
+
+export async function getMoviesByGenre(genreId: number, page = 1) {
+return fetchFromTMDB('/discover/movie', { with_genres: genreId, page });
+}
+
+export async function getMoviesByActor(actorId: number, page = 1) {
+  return fetchFromTMDB('/discover/movie', { with_cast: actorId, page });
 }
