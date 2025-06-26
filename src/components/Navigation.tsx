@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import { useGenres } from '../hooks/useGenre'; 
+import { useGenres } from '../hooks/UseGenre'; 
 
 export default function Navigation() {
   const { data, isLoading, isError } = useGenres();
