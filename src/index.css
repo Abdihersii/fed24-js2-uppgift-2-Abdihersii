@@ -453,8 +453,7 @@ nav.navbar .nav-link.active::after {
   animation: fadeIn 0.5s ease forwards;
 }
 
-/* Delay animations for a cascading effect */
+
 .movie-row > *:nth-child(1) { animation-delay: 0.1s; }
 .movie-row > *:nth-child(2) { animation-delay: 0.2s; }
 .movie-row > *:nth-child(3) { animation-delay: 0.3s; }
-/* ... and so on ... */
