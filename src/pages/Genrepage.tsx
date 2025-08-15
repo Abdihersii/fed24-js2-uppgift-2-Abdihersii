@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getGenres, getMoviesByGenre } from '../services/Movieapi';
 import Pagination from '../components/Pagination';
@@ -18,34 +17,25 @@ type GenresResponse = {
 export default function GenrePage() {
   const { genreId } = useParams() as { genreId: string };
   const genreIdNum = Number(genreId);
-  const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch genres
-  const {
-    data: genresData,
-    isPending: loadingGenres,
-    isError: errorGenres,
-  } = useQuery<GenresResponse, Error>({
-    queryKey: ['genres'],
-    queryFn: getGenres,
-  });
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageFromUrl = Number(searchParams.get('page')) || 1;
 
-  // Fetch movies by selected genre
-  const {
-    data: moviesData,
-    isPending: loadingMovies,
-    isError: errorMovies,
-  } = useQuery<MoviesResponse, Error>({
-    queryKey: ['moviesByGenre', genreIdNum, currentPage],
-    queryFn: () => getMoviesByGenre(genreIdNum, currentPage),
-    enabled: !isNaN(genreIdNum),
-    staleTime: 1000 * 60, // 1 minute cache
-  });
+  // Hämta genrer
+  const { data: genresData, isPending: loadingGenres, isError: errorGenres } =
+    useQuery<GenresResponse, Error>({
+      queryKey: ['genres'],
+      queryFn: getGenres,
+    });
 
-  // Reset pagination when genre changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [genreIdNum]);
+  // Hämta filmer för vald genre + sida
+  const { data: moviesData, isPending: loadingMovies, isError: errorMovies } =
+    useQuery<MoviesResponse, Error>({
+      queryKey: ['moviesByGenre', genreIdNum, pageFromUrl],
+      queryFn: () => getMoviesByGenre(genreIdNum, pageFromUrl),
+      enabled: !isNaN(genreIdNum),
+      staleTime: 1000 * 60,
+    });
 
   if (loadingGenres) return <p className="text-center my-5">Loading genres...</p>;
   if (errorGenres) return <p className="text-danger text-center my-5">Failed to load genres.</p>;
@@ -67,7 +57,10 @@ export default function GenrePage() {
           <div className="row">
             {movies.map((movie) => (
               <div key={movie.id} className="col-6 col-sm-4 col-md-3 mb-4">
-                <div className="card h-100 shadow-sm bg-dark text-white">
+                <Link
+                  to={`/movie/${movie.id}`}
+                  className="card h-100 shadow-sm bg-dark text-white text-decoration-none"
+                >
                   {movie.poster_path ? (
                     <img
                       src={`https://image.tmdb.org/t/p/w300${movie.poster_path}`}
@@ -86,15 +79,15 @@ export default function GenrePage() {
                   <div className="card-body">
                     <h6 className="card-title text-truncate">{movie.title}</h6>
                   </div>
-                </div>
+                </Link>
               </div>
             ))}
           </div>
 
           <Pagination
-            currentPage={currentPage}
+            currentPage={pageFromUrl}
             totalPages={totalPages}
-            onPageChange={(page) => setCurrentPage(page)}
+            onPageChange={(page) => setSearchParams({ page: String(page) })}
           />
         </>
       )}
