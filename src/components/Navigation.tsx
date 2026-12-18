@@ -62,14 +62,14 @@ export default function Navigation() {
             </li>
           </ul>
 
-          {/* Tema-växlare med emojis */}
+          {/* Tema-växlare */}
           <button
             type="button"
             className={`btn btn-sm ${theme === 'dark' ? 'btn-outline-light' : 'btn-outline-dark'}`}
             onClick={toggleTheme}
             aria-label="Toggle theme"
           >
-            {theme === 'dark' ? '🌞' : '🌙'}
+            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
         </div>
       </div>
