@@ -3,6 +3,19 @@ import { Link, NavLink } from 'react-router-dom';
 import { useGenres } from '../hooks/UseGenre'; 
 import { ThemeContext } from '../theme/ThemeContext';
 
+function ThemeIcon({ theme }: { theme: 'light' | 'dark' }) {
+  return theme === 'dark' ? (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6m12 12 1.4 1.4M2.5 12h2m15 0h2M4.6 19.4 6 18m12-12 1.4-1.4" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+    </svg>
+  );
+}
+
 export default function Navigation() {
   const { data, isLoading, isError } = useGenres();
   const { theme, toggleTheme } = useContext(ThemeContext);
@@ -34,16 +47,15 @@ export default function Navigation() {
             </li>
 
             <li className="nav-item dropdown">
-              <a
+              <button
+                type="button"
                 className="nav-link dropdown-toggle"
-                href="#"
                 id="genresDropdown"
-                role="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
               >
                 Genre
-              </a>
+              </button>
               <ul className="dropdown-menu" aria-labelledby="genresDropdown">
                 {isLoading && (
                   <li><span className="dropdown-item disabled">Laddar...</span></li>
@@ -62,14 +74,14 @@ export default function Navigation() {
             </li>
           </ul>
 
-          {/* Tema-växlare med emojis */}
           <button
             type="button"
             className={`btn btn-sm ${theme === 'dark' ? 'btn-outline-light' : 'btn-outline-dark'}`}
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={theme === 'dark' ? 'Byt till ljust tema' : 'Byt till mörkt tema'}
+            aria-pressed={theme === 'dark'}
           >
-            {theme === 'dark' ? '🌞' : '🌙'}
+            <ThemeIcon theme={theme} />
           </button>
         </div>
       </div>

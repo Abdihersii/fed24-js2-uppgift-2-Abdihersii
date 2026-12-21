@@ -4,8 +4,8 @@
 :root {
   --color-bg: #121212;
   --color-navbar-bg: #1f1f1f;
-  --color-primary: #e50914;
-  --color-primary-hover: #ff1a25;
+  --color-primary: #c1121f;
+  --color-primary-hover: #a20e1b;
   --color-text-light: #e5e5e5;
   --color-text-muted: #888;
   --card-radius: 16px;
@@ -16,7 +16,7 @@
 .light-theme {
   --color-bg: #b7b7b7;
   --color-navbar-bg: #c2baba;
-  --color-primary: #e50914;
+  --color-primary: #c1121f;
   --color-text-light: #1c1c1c;
   --color-text-muted: #666;
   --shadow-intensity: 0.4;
@@ -28,7 +28,7 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text-light);
-  transition: all var(--transition-time) ease;
+  transition: background-color var(--transition-time) ease, color var(--transition-time) ease;
   font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
 }
 
@@ -126,7 +126,7 @@ nav.navbar .nav-link.active::after {
   color: var(--color-text-light);
   overflow: hidden;
   scroll-snap-align: start;
-  transition: all var(--transition-time) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform var(--transition-time) cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow var(--transition-time) ease;
   box-shadow: 0 10px 25px rgba(0, 0, 0, calc(var(--shadow-intensity) + 0.1));
   position: relative;
 }
@@ -457,3 +457,41 @@ nav.navbar .nav-link.active::after {
 .movie-row > *:nth-child(1) { animation-delay: 0.1s; }
 .movie-row > *:nth-child(2) { animation-delay: 0.2s; }
 .movie-row > *:nth-child(3) { animation-delay: 0.3s; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid #f4c95d;
+  outline-offset: 3px;
+}
+
+button {
+  white-space: nowrap;
+}
+
+code, pre, kbd, samp {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
